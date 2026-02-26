@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Camera Stream</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0f172a;
+            color: #e5e7eb;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #020617;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        img {
+            border-radius: 10px;
+            border: 2px solid #334155;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .status {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Live Camera Stream</h1>
+
+        <!-- MJPEG stream -->
+        <img src="{{ url_for('video') }}" alt="Camera Stream">
+
+        <div class="status">
+            Streaming from Flask & OpenCV
+        </div>
+    </div>
+</body>
+</html>
